@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Orders — Dastarkhwan Kitchen</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body class="orders-page">
+  <nav class="nav">
+    <div class="wrap">
+      <a class="brand" href="/">Dastarkhwan Kitchen</a>
+      <div class="links">
+        <a href="/">Menu &amp; Order</a>
+        <a href="/orders" aria-current="page">Orders</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="orders-head">
+    <div class="wrap">
+      <div class="filters" role="tablist" aria-label="Dashboard">
+        <button class="btn chip" role="tab" data-tab="orders" aria-selected="true">Orders</button>
+        <button class="btn chip" role="tab" data-tab="menu" aria-selected="false">Menu &amp; offers</button>
+      </div>
+      <span id="updated" class="muted" role="status"></span>
+      <button class="btn" id="sound" aria-pressed="false">🔕 Sound off</button>
+      <button class="btn" id="logout">Log out</button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <form id="login" class="login" hidden>
+      <h2>Staff login</h2>
+      <label for="key">Admin key</label>
+      <input id="key" type="password" autocomplete="current-password" required>
+      <p id="login-error" class="error" role="alert"></p>
+      <button class="btn btn-solid" type="submit">Open dashboard</button>
+    </form>
+
+    <section id="tab-orders" hidden>
+      <div id="kpis" class="kpis"></div>
+      <div class="toolbar">
+        <input id="search" type="search" placeholder="Search order no, name, phone, address, dish…" aria-label="Search orders">
+        <select id="source-filter" aria-label="Filter by source">
+          <option value="all">Voice and web</option>
+          <option value="voice">Voice only</option>
+          <option value="web">Web only</option>
+        </select>
+        <span id="count" class="muted"></span>
+      </div>
+      <div id="status-tabs" class="status-tabs" role="group" aria-label="Filter by status"></div>
+      <div id="orders" class="orders" aria-live="polite"></div>
+    </section>
+
+    <section id="tab-menu" hidden>
+      <div class="admin-intro">
+        <p class="muted">Changes reach the website at once and calls in progress within 10 seconds.</p>
+        <div id="menu-stats" class="stats"></div>
+      </div>
+      <h2>Offers</h2>
+      <div id="offers-admin" class="offer-grid"></div>
+      <h2>Menu</h2>
+      <div id="menu-admin" class="pgrid"></div>
+    </section>
+  </main>
+
+  <dialog id="details" class="details" aria-labelledby="details-title">
+    <div class="voice-head">
+      <h2 id="details-title"></h2>
+      <button class="icon-btn" id="details-close" aria-label="Close">✕</button>
+    </div>
+    <div id="details-body" class="details-body"></div>
+  </dialog>
+
+  <script src="/orders.js"></script>
+</body>
+</html>

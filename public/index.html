@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dastarkhwan Kitchen — Menu &amp; Order</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <nav class="nav">
+    <div class="wrap">
+      <a class="brand" href="/">Dastarkhwan Kitchen</a>
+      <div class="links">
+        <a href="/" aria-current="page">Menu &amp; Order</a>
+        <a href="/orders">Orders</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="site-header">
+    <div class="wrap hero">
+      <div class="hero-text">
+        <span class="eyebrow">🛵 Delivery &amp; 🛍️ pickup</span>
+        <h1>Biryani, karahi &amp; BBQ, delivered hot</h1>
+        <p>Pick from the menu below, or just tell our assistant what you’d like.</p>
+        <div id="offers" class="offers"></div>
+      </div>
+      <div class="voice-card">
+        <div class="vc-top">
+          <div class="orb listening" aria-hidden="true"><span></span><span></span><b>🎙️</b></div>
+          <div><strong>Order by talking</strong><div class="muted">Urdu, English or both. The assistant takes your whole order.</div></div>
+        </div>
+        <button class="btn btn-solid btn-block" data-open-voice>Start voice order / آواز سے آرڈر کریں</button>
+        <div class="vc-try">Try: “Ek full chicken biryani raita ke saath”</div>
+      </div>
+    </div>
+  </header>
+
+  <div class="menu-bar">
+    <div class="wrap menu-bar-inner">
+      <div id="cats" class="cats" role="group" aria-label="Menu categories"></div>
+      <input id="menu-search" type="search" placeholder="Search dishes…" aria-label="Search dishes">
+    </div>
+  </div>
+
+  <div id="placed" class="placed wrap" role="status" tabindex="-1" hidden></div>
+  <div id="voice-notice" class="placed notice wrap" role="alert" tabindex="-1" hidden></div>
+
+  <main class="wrap shop">
+    <div id="menu" class="menu" aria-live="polite">Loading menu…</div>
+
+    <aside class="cart" id="cart" aria-labelledby="cart-title">
+      <h2 id="cart-title">Your order <span id="cart-count" class="count-badge" hidden></span></h2>
+      <div id="cart-lines" class="cart-lines"></div>
+      <form id="checkout" class="checkout" novalidate>
+        <fieldset class="seg">
+          <legend class="sr-only">Order type</legend>
+          <label><input type="radio" name="fulfillment" value="delivery" checked> Delivery</label>
+          <label><input type="radio" name="fulfillment" value="pickup"> Pickup</label>
+        </fieldset>
+        <label>Name <input name="name" autocomplete="name" required></label>
+        <label>Phone <input name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="03001234567" required></label>
+        <label id="address-field">Delivery address <textarea name="address" rows="2" autocomplete="street-address"></textarea></label>
+        <label>Order notes <input name="notes" placeholder="e.g. less spicy, ring the bell"></label>
+        <div id="totals" class="totals"></div>
+        <p id="checkout-error" class="error" role="alert"></p>
+        <button class="btn btn-solid btn-block" id="place" type="submit">Place order</button>
+      </form>
+    </aside>
+  </main>
+
+  <a href="#cart" class="cart-fab" id="cart-fab" hidden></a>
+  <button class="voice-fab" data-open-voice aria-label="Order by voice">🎙️</button>
+
+  <dialog id="voice" class="voice" aria-labelledby="voice-title">
+    <div class="voice-head">
+      <div id="orb" class="orb" aria-hidden="true"><span></span><span></span><b>🎙️</b></div>
+      <div class="vh-text">
+        <h2 id="voice-title">Voice order assistant</h2>
+        <p class="status" role="status"><span id="state-dot" class="state-dot"></span><span id="voice-status">Connecting…</span></p>
+      </div>
+      <span id="call-time" class="call-time" aria-label="Call length"></span>
+      <button class="icon-btn" id="voice-close" aria-label="End call and close">✕</button>
+    </div>
+    <div class="voice-body">
+      <section class="pane">
+        <h3>Conversation</h3>
+        <div id="transcript" class="transcript" aria-live="polite"></div>
+      </section>
+      <details id="order-pane" class="pane pane-order" open>
+        <summary><h3>Your order</h3><span id="order-mini" class="order-mini"></span></summary>
+        <div id="summary" class="summary"></div>
+      </details>
+    </div>
+    <div class="voice-foot">
+      <div class="wave-wrap">
+        <span id="speaker" class="speaker">Waiting for voice…</span>
+        <canvas id="wave" class="wave" aria-hidden="true"></canvas>
+      </div>
+      <button class="btn btn-call" id="voice-mute" aria-pressed="false">🎙️ Mute</button>
+      <button class="btn btn-call btn-danger" id="voice-end">📞 End call</button>
+    </div>
+  </dialog>
+
+  <script src="/vendor/livekit-client.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>

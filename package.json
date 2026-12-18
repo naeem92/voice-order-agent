@@ -1,0 +1,25 @@
+{
+  "name": "voice-order-agent",
+  "version": "1.0.0",
+  "scripts": {
+    "test": "node --test",
+    "start": "node --env-file-if-exists=.env server.js",
+    "agent": "node --env-file-if-exists=.env agent.js dev",
+    "agent:start": "node --env-file-if-exists=.env agent.js start",
+    "test:live": "node --env-file=.env --test --test-concurrency=1 test/conversation.live.test.js",
+    "test:call": "node test/browser-call.mjs"
+  },
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "@livekit/agents": "^1.12.1",
+    "@livekit/agents-plugin-silero": "^1.12.1",
+    "livekit-client": "^2.26.3",
+    "livekit-server-sdk": "^2.21.0",
+    "zod": "^4.6.7"
+  },
+  "engines": {
+    "node": ">=22.13"
+  },
+  "private": true
+}
